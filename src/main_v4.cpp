@@ -18,9 +18,9 @@
 // left motor group
 pros::MotorGroup left_motor_group({-6, -7}, pros::MotorGears::blue);
 // right motor group
-pros::MotorGroup right_motor_group({15, 17}, pros::MotorGears::blue);
+pros::MotorGroup right_motor_group({15, 4}, pros::MotorGears::blue);
 // lift motors
-pros::MotorGroup lift_motors({-11, 12}, pros::MotorGears::green);
+pros::MotorGroup lift_motors({-13, 12}, pros::MotorGears::green);
 pros::Motor intake(5);
 pros::adi::DigitalOut intakelift('A');
 pros::Optical color_sensor(14);
@@ -293,9 +293,10 @@ chassis.setPose(-62, 0, 270);
 pros::Task lifttask ([]{
 lift_motors.move_absolute(-1200, 127); 
 });
+toggle.move(127);
 pros::delay(1000);
-chassis.moveToPoint(-58.97, -0.1, 5000, {.forwards = false});
-chassis.moveToPoint(-50.12, -15.76, 5000, {.forwards = false});
+chassis.moveToPoint(-58.97, 0, 1000, {.forwards = false});
+chassis.moveToPoint(-50.12, -17, 2000, {.forwards = false});
 pros::delay(1000);
 chassis.moveToPoint(-44.59, -0.28, 5000);
 }/*
