@@ -14,6 +14,7 @@
 #include "pros/motors.hpp"
 #include "pros/rtos.hpp"
 #include "pros/screen.hpp"
+#include <cmath>
 
 // left motor group
 pros::MotorGroup left_motor_group({-6, -7}, pros::MotorGears::blue);
@@ -23,7 +24,7 @@ pros::MotorGroup right_motor_group({15, 4}, pros::MotorGears::blue);
 pros::MotorGroup lift_motors({-13, 12}, pros::MotorGears::green);
 pros::Motor intake(5);
 pros::adi::DigitalOut intakelift('A');
-pros::Optical color_sensor(14);
+pros::Optical color_sensor(8);
 pros::Motor toggle (3);
 
 // drivetrain settings
@@ -152,6 +153,9 @@ void initialize() {
             pros::lcd::print(2, "Theta: %f", chassis.getPose().theta); // heading
             pros::lcd::print(3, "lift mnotors: %.0f", lift_motors.get_position());
             pros::lcd::print(5, "hue %.0f" , color_sensor.get_hue());
+            //seperate stuff for the lift motors power draw (helps us see load)
+        auto powers = lift_motors.get_power_all();
+        pros::lcd::print(4, "lift load: %.1f W", (powers[0] + powers[1]) / 2.0);
             // delay to save resources
             pros::delay(100);
         }
@@ -190,6 +194,12 @@ void opcontrol() {
             auto_toggle = false;
         }
     }
+    if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)){
+        toggle.move(75);
+    }
+    else {
+    toggle.move(0);
+    }
     /*if (auto_toggle) {
         if ((color > 215 && color < 225) == false) {
             //PUT A NEGATIVE ON THE NUMBER IF IT SPINS THE WRONG WAY
@@ -201,7 +211,7 @@ void opcontrol() {
     }*/
 
         //moves lift down
-        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) and pos < -5){
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2) and pos < 0){
         lift_auto = false;
         lift_motors.move(50);
         }
@@ -290,21 +300,45 @@ void competition_initialize() {}
  
 void autonomous() {
 chassis.setPose(-62, 0, 270);
-pros::Task lifttask ([]{
+pros::Task liftlift ([]{
 lift_motors.move_absolute(-1200, 127); 
 });
-toggle.move(127);
-pros::delay(1000);
-chassis.moveToPoint(-58.97, 0, 1000, {.forwards = false});
-chassis.moveToPoint(-50.12, -17, 2000, {.forwards = false});
-pros::delay(1000);
-chassis.moveToPoint(-44.59, -0.28, 5000);
+chassis.moveToPoint(0, 0, 10000[
+/*toggle.move(127);
+pros::delay(700);
+chassis.moveToPoint(-58.97, 0, 1000, {.forwards = false, .minSpeed = 100, .earlyExitRange = 3});
+chassis.moveToPoint(-47.5, -20, 2000, {.forwards = false, .maxSpeed = 80});
+
+
+chassis.waitUntilDone();
+
+
+pros::delay(100);
+lift_motors.move_absolute(-200, 127);
+for (int i = 0; i<8; i++) {
+    pros::lcd::print(6, "pos %.0f vel %.0f", lift_motors.get_position(), lift_motors.get_actual_velocity());
+    pros::lcd::print(7, "cur %d tmp %.0f", (int)lift_motors.get_current_draw(), lift_motors.get_temperature());
+    pros::delay(100);
+}
+
+
+intake.move(127);
+pros::delay(500);
+chassis.moveToPoint(-47.5, -5, 1500,{.minSpeed = 60, .earlyExitRange = 2});
+chassis.turnToHeading(320, 500, {.earlyExitRange = 2});
+chassis.waitUntilDone();
+lift_motors.move_absolute(0, 127);
+intake.move(-127);
+chassis.moveToPoint(-35, -10, 2000, {.forwards = false, .minSpeed = 45, .earlyExitRange = 4});
+chassis.turnToPoint(-23, -24, 500, {.forwards = false, .earlyExitRange = 2});
+chassis.moveToPoint(-23, -24, 4000, {.forwards = false, .maxSpeed = 40, .earlyExitRange = 2});
+chassis.turnToPoint(-48, -24, 500, {.forwards = false});
+pros::delay(50);
+lift_motors.move_absolute(1400, 127);
+chassis.moveToPoint(-37.49, -23.66, 5000, {.forwards = false, .maxSpeed = 75});*/
 }/*
-chassis.turnToHeading(325, 5000);
-chassis.moveToPoint(-31.43, -14.65, 5000, {.forwards = false, .maxSpeed = 127, .earlyExitRange = 2});
-chassis.moveToPoint(-23.48, -23.48, 5000, {.maxSpeed = 43, .forwards = false});
-chassis.turnToHeading(90, 5000, {.maxSpeed = 100});
-chassis.moveToPoint(-37.49, -23.66, 5000, {.maxSpeed = 100, .forwards = false});
+
+
 pros::delay(1000);
 chassis.moveToPoint(-27.97, -28.16, 5000);
 chassis.turnToHeading(45, 5000);
