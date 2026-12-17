@@ -295,39 +295,31 @@ void competition_initialize() {}
  * will be stopped. Re-enabling the robot will restart the task, not re-start it
  * from where it left off.
  */
-
-
- 
 void autonomous() {
 chassis.setPose(-62, 0, 270);
+lift_motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 pros::Task liftlift ([]{
-lift_motors.move_absolute(-1200, 127); 
+lift_motors.move_relative(-1200, 127); 
 });
-chassis.moveToPoint(0, 0, 10000[
-/*toggle.move(127);
-pros::delay(700);
-chassis.moveToPoint(-58.97, 0, 1000, {.forwards = false, .minSpeed = 100, .earlyExitRange = 3});
-chassis.moveToPoint(-47.5, -20, 2000, {.forwards = false, .maxSpeed = 80});
-
-
+toggle.move_relative(900, 127);
+chassis.moveToPoint(-58.97, 0, 500 {.forwards = false, .minSpeed = 100, .earlyExitRange = 3});
+chassis.moveToPoint(-47.5, -20, 1500, {.forwards = false, .maxSpeed = 80});
 chassis.waitUntilDone();
 
-
 pros::delay(100);
-lift_motors.move_absolute(-200, 127);
+lift_motors.move_relative(1000, 127);
 for (int i = 0; i<8; i++) {
     pros::lcd::print(6, "pos %.0f vel %.0f", lift_motors.get_position(), lift_motors.get_actual_velocity());
     pros::lcd::print(7, "cur %d tmp %.0f", (int)lift_motors.get_current_draw(), lift_motors.get_temperature());
     pros::delay(100);
 }
 
-
 intake.move(127);
 pros::delay(500);
 chassis.moveToPoint(-47.5, -5, 1500,{.minSpeed = 60, .earlyExitRange = 2});
-chassis.turnToHeading(320, 500, {.earlyExitRange = 2});
+/*chassis.turnToHeading(320, 500, {.earlyExitRange = 2});
 chassis.waitUntilDone();
-lift_motors.move_absolute(0, 127);
+lift_motors.move_relative(300, 127);
 intake.move(-127);
 chassis.moveToPoint(-35, -10, 2000, {.forwards = false, .minSpeed = 45, .earlyExitRange = 4});
 chassis.turnToPoint(-23, -24, 500, {.forwards = false, .earlyExitRange = 2});
@@ -336,14 +328,13 @@ chassis.turnToPoint(-48, -24, 500, {.forwards = false});
 pros::delay(50);
 lift_motors.move_absolute(1400, 127);
 chassis.moveToPoint(-37.49, -23.66, 5000, {.forwards = false, .maxSpeed = 75});*/
-}/*
+}
 
 
-pros::delay(1000);
+/*pros::delay(1000);
 chassis.moveToPoint(-27.97, -28.16, 5000);
 chassis.turnToHeading(45, 5000);
 chassis.moveToPoint(-47.36, -46.69, 5000, {.maxSpeed = 100, .forwards = false});
 chassis.turnToHeading(180, 5000);
 chassis.moveToPoint(-47.19, -33.01, 5000, {.maxSpeed = 103, .forwards = false});
-}
- */
+*/
