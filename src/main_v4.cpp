@@ -308,11 +308,6 @@ chassis.waitUntilDone();
 
 pros::delay(100);
 lift_motors.move_relative(1000, 127);
-for (int i = 0; i<8; i++) {
-    pros::lcd::print(6, "pos %.0f vel %.0f", lift_motors.get_position(), lift_motors.get_actual_velocity());
-    pros::lcd::print(7, "cur %d tmp %.0f", (int)lift_motors.get_current_draw(), lift_motors.get_temperature());
-    pros::delay(100);
-}
 
 intake.move(127);
 pros::delay(500);
