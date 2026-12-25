@@ -14,7 +14,7 @@
 #include "pros/motors.hpp"
 #include "pros/rtos.hpp"
 #include "pros/screen.hpp"
-#include <cmath>
+
 
 // left motor group
 pros::MotorGroup left_motor_group({-6, -7}, pros::MotorGears::blue);
